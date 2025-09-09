@@ -1,14 +1,12 @@
 import numpy as np
 import pandas as pd
 
-# --- Settings ---
 fs = 1024
 
 codes = np.fromfile("Dots_30_001/Dots_30_001-Event-Codes.bin", dtype='<i4')
 samples = np.fromfile("Dots_30_001/Dots_30_001-Event-Timestamps.bin", dtype='<i4')
 times = samples / fs
 
-# --- Event labels ---
 event_labels = {
     128: "Fixation",
     129: "Stimulus_ON",
@@ -20,18 +18,16 @@ event_labels = {
     132: "Space",
 }
 
-# --- Collect trials ---
 trials = []
 current = None
 
 for c, t in zip(codes, times):
-    if c == 128:  # Start new trial
+    if c == 128:
         current = {"Fixation": t}
     elif current is not None:
         if c in event_labels:
             current[event_labels[c]] = t
-        if c == 132:  # Trial ends
-            # Compute reaction time (Stimulus_ON -> first keypress)
+        if c == 132:
             rt = None
             stim_t = current.get("Stimulus_ON", None)
             if stim_t is not None:
@@ -43,10 +39,8 @@ for c, t in zip(codes, times):
             trials.append(current)
             current = None
 
-# --- Convert to DataFrame ---
 df = pd.DataFrame(trials)
 
-# Ensure all expected columns exist
 expected_cols = ["Fixation", "Stimulus_ON", "End_Fixation",
                  "Keypress_L", "Keypress_S", "Keypress_A",
                  "Verbal_Response", "Space", "Reaction_Time"]
@@ -54,9 +48,8 @@ for col in expected_cols:
     if col not in df:
         df[col] = None
 
-df = df[expected_cols]  # order columns
+df = df[expected_cols]
 
-# --- Save CSV ---
 df.to_csv("trials.csv", index=False)
 print("Saved trials.csv with", len(df), "trials")
 print(df.head())

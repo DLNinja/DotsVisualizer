@@ -4,7 +4,7 @@ from matplotlib.widgets import Slider
 
 data = np.fromfile("Dots_30_001/Dots_30_001-A1.bin", dtype=np.float32)
 
-fs = 500 
+fs = 1024
 time = np.arange(len(data)) / fs
 
 init_window = 10  
