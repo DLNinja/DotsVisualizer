@@ -15,13 +15,14 @@ parent_dir = os.path.dirname(script_dir)
 csv_path = os.path.join(parent_dir, "trials_combined.csv")
 df = pd.read_csv(csv_path)
 
-brain_zones = [
+brain_zones = {
     "occipital": [12,13,14,15,16,20,21,22,23,24,25,26,27,28,29], 
     "frontal": [76,77,78,79,80,81,82,83,89,90,91,92],
     "parietal": [0,1,32,33,51,64,65,74,86,87,96,97,110,111],
     "left temporal": [103,104,105,116,117,118,119,120,121,125,126,127],
     "right temporal": [41,42,43,45,46,47,55,56,57,58,59,60],
-]
+}
+
 
 class EEGViewer(tk.Tk):
     def __init__(self):
